@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08060d">
+<title>ENZYY AI</title>
+<style>
+:root{color-scheme:dark;--purple:#a855f7;--pink:#e879f9;--bg:#08060d;--panel:#120d1c;--muted:#a99bb8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#29113d 0%,#100a18 38%,#08060d 75%);color:#f8f3ff;font-family:Inter,system-ui,Arial,sans-serif}
+header{height:68px;border-bottom:1px solid #ffffff16;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;background:#09060ddd;backdrop-filter:blur(14px)}
+.brand{font-weight:900;letter-spacing:2px;font-size:20px}.brand span{color:#c084fc}.credit{font-size:12px;color:var(--muted)}
+main{max-width:850px;margin:0 auto;padding:34px 16px 120px}.hero{text-align:center;padding:14px 0 24px}
+.orb-wrap{height:170px;display:grid;place-items:center;position:relative;margin:0 auto 8px}
+.orb{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5d0fe,#c084fc 22%,#7e22ce 48%,#2e1065 72%);box-shadow:0 0 28px #a855f7,0 0 75px #7e22ce88,inset -10px -12px 25px #16052d;animation:pulse 3s ease-in-out infinite}
+.ring{position:absolute;width:158px;height:58px;border:2px solid #c084fc99;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 15px #a855f7;animation:spin 8s linear infinite}
+.ring.r2{width:178px;height:74px;transform:rotate(55deg);border-color:#e879f966;animation-direction:reverse}
+@keyframes pulse{50%{transform:scale(1.07);filter:brightness(1.2)}}@keyframes spin{to{rotate:360deg}}
+h1{font-size:clamp(34px,8vw,56px);margin:4px 0;background:linear-gradient(90deg,#fff,#d8b4fe,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px}
+.tag{color:#c4b5d0;margin:0 0 18px}.badge{display:inline-block;border:1px solid #a855f755;background:#a855f714;color:#d8b4fe;border-radius:30px;padding:7px 13px;font-size:12px}
+.chat{background:#100b18cc;border:1px solid #a855f744;border-radius:22px;overflow:hidden;box-shadow:0 18px 65px #0008}
+.chat-head{padding:16px 18px;border-bottom:1px solid #ffffff12;display:flex;justify-content:space-between;align-items:center}.status{font-size:12px;color:#c4b5d0}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:7px;box-shadow:0 0 9px #4ade80}
+.messages{height:min(48vh,430px);min-height:250px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:12px 15px;border-radius:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.bot{align-self:flex-start;background:#21152e;border:1px solid #a855f733}.user{align-self:flex-end;background:linear-gradient(120deg,#7e22ce,#9333ea);color:white}
+.composer{display:flex;gap:10px;padding:14px;border-top:1px solid #ffffff12;background:#0c0812}
+textarea{flex:1;resize:none;min-height:48px;max-height:130px;border:1px solid #684080;background:#171020;color:white;border-radius:14px;padding:13px;font:inherit;outline:none}textarea:focus{border-color:#c084fc;box-shadow:0 0 0 3px #a855f722}
+button{border:0;border-radius:14px;background:linear-gradient(135deg,#9333ea,#c026d3);color:white;font-weight:800;padding:0 20px;cursor:pointer}button:disabled{opacity:.5;cursor:wait}
+.hint{text-align:center;color:#84758f;font-size:11px;margin:12px 0 0}
+footer{text-align:center;color:#766981;font-size:12px;padding:24px}
+@media(max-width:520px){header{padding:0 15px}.messages{height:48vh}.composer{padding:10px}button{padding:0 15px}}
+</style>
+</head>
+<body>
+<header><div class="brand">ENZYY<span> AI</span></div><div class="credit">CREATED BY EZYYDYZ</div></header>
+<main>
+<section class="hero">
+ <div class="orb-wrap"><div class="ring"></div><div class="ring r2"></div><div class="orb"></div></div>
+ <h1>ENZYY AI</h1><p class="tag">Your personal AI assistant</p><span class="badge">Рюд POWERED BY GROQ</span>
+</section>
+<section class="chat">
+ <div class="chat-head"><strong>Chat with ENZYY</strong><span class="status"><i class="dot"></i>Siap membantu</span></div>
+ <div class="messages" id="messages"><div class="msg bot">Halo! Saya ENZYY AI. Ada yang bisa saya bantu hari ini?</div></div>
+ <form class="composer" id="form"><textarea id="input" rows="1" placeholder="Tulis pesan untuk ENZYY AI..." required></textarea><button id="send" type="submit">Kirim</button></form>
+</section>
+<p class="hint">Jangan kirim kata sandi, API key, atau informasi rahasia.</p>
+</main>
+<footer>┬Е <span id="year"></span> ENZYY AI ┬и EZYYDYZ</footer>
+<script>
+const form=document.getElementById('form'),input=document.getElementById('input'),send=document.getElementById('send'),box=document.getElementById('messages');
+const history=[];
+document.getElementById('year').textContent=new Date().getFullYear();
+function bubble(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;box.appendChild(el);box.scrollTop=box.scrollHeight;return el}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();const message=input.value.trim();if(!message)return;
+ bubble(message,'user');input.value='';send.disabled=true;send.textContent='...';
+ const wait=bubble('ENZYY AI sedang berpikir...','bot');
+ try{
+  const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history})});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||'Permintaan gagal');
+  wait.textContent=data.reply||'Tidak ada jawaban.';history.push({role:'user',content:message},{role:'assistant',content:wait.textContent});if(history.length>20)history.splice(0,history.length-20);
+ }catch(err){wait.textContent='Terjadi kesalahan: '+err.message}
+ finally{send.disabled=false;send.textContent='Kirim';input.focus()}
+});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+</script>
+</body></html>
