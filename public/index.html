@@ -69,8 +69,15 @@ textarea{flex:1;resize:none;min-height:42px;max-height:160px;border:0;background
 <div class="modal-backdrop" id="modal"><div class="modal"><h3 id="modalTitle">Pengaturan</h3><div id="modalBody"></div><div class="modal-actions"><button id="modalCancel">Tutup</button><button class="ok" id="modalOk">Simpan</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
-window.addEventListener('error',e=>{console.error('ENZYY AI UI error:',e.error||e.message);});
-window.addEventListener('unhandledrejection',e=>{console.error('ENZYY AI async error:',e.reason);});
+const __diagBadge=document.createElement('div');__diagBadge.textContent='ENZYY AI · JavaScript aktif';__diagBadge.style.cssText='position:fixed;z-index:9998;right:8px;top:68px;background:#164e36;color:#d1fae5;border:1px solid #34d399;border-radius:8px;padding:5px 8px;font:10px monospace;opacity:.85';document.body.appendChild(__diagBadge);
+function showDiagnostic(message){
+ let box=document.getElementById('enz-debug');
+ if(!box){box=document.createElement('pre');box.id='enz-debug';box.style.cssText='position:fixed;z-index:99999;left:10px;right:10px;bottom:10px;max-height:38vh;overflow:auto;white-space:pre-wrap;background:#250d18;color:#ffd7e2;border:2px solid #fb7185;border-radius:12px;padding:12px;font:12px/1.5 monospace;';document.body.appendChild(box);}
+ box.textContent='ENZYY AI DIAGNOSTIK\n'+message;
+}
+window.addEventListener('error',e=>{console.error('ENZYY AI UI error:',e.error||e.message);showDiagnostic('JavaScript error: '+(e.message||'Tidak diketahui')+'\nFile: '+(e.filename||'-')+'\nBaris: '+(e.lineno||'-')+':'+(e.colno||'-'));});
+window.addEventListener('unhandledrejection',e=>{console.error('ENZYY AI async error:',e.reason);showDiagnostic('Async error: '+(e.reason?.stack||e.reason?.message||String(e.reason)));});
+window.addEventListener('DOMContentLoaded',()=>{console.info('ENZYY AI DOM siap');});
 
 const STORAGE_KEY='enzyy_ai_chats_v2';
 let chats=[],activeId=null,isTemporary=false,busy=false,modalAction=null;
@@ -167,22 +174,4 @@ function editMessage(chatId,index){
 }
 async function revealAnswer(message,full,c){
  message.thinking=false;message.content='';renderMessages();
- const chunks=full.match(/[\s\S]{1,3}/g)||[];
- for(let i=0;i<chunks.length;i++){message.content+=chunks[i];if(i%3===0||i===chunks.length-1){renderMessages();await new Promise(r=>setTimeout(r,12));}}
-}
-async function resendEdited(message,c){
- if(busy)return;busy=true;$('send').disabled=true;
- const waiting={role:'assistant',content:'',thinking:true};c.messages.push(waiting);renderMessages();
- try{
-   const history=c.messages.slice(0,-2).slice(-10);
-   const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history})});
-   let data;try{data=await res.json()}catch{throw new Error('Respons server tidak valid')}
-   if(!res.ok)throw new Error(data.error||'Permintaan gagal');
-   await revealAnswer(waiting,data.reply||'Tidak ada jawaban.',c);
- }catch(err){waiting.content='Terjadi kesalahan: '+err.message}
- finally{c.updated=now();if(!c.temporary)save();busy=false;$('send').disabled=false;render()}
-}
-function renderMessages(){
- const c=current(),box=$('messages');box.innerHTML='';
- $('welcome').style.display=c&&c.messages.length?'none':'block';
- if(!c||!c.messages.len
+ const
