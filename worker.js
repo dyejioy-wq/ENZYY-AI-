@@ -47,7 +47,12 @@ export default {
           })
         });
 
-        const data = await upstream.json();
+        let data;
+        try {
+          data = await upstream.json();
+        } catch {
+          return Response.json({ error: "Respons dari layanan AI tidak valid." }, { status: 502 });
+        }
         if (!upstream.ok) {
           return Response.json({
             error: data?.error?.message || "Groq menolak permintaan. Periksa API key, batas penggunaan, dan model."
