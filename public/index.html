@@ -87,13 +87,13 @@ async function streamText(msg,full){
   msg.pending=false;
   msg.streaming=true;
   msg.content='';
-  const chunks=full.match(/[\\s\\S]{1,4}/g)||[];
+  const chunks=full.match(/[\s\S]{1,4}/g)||[];
   for(let i=0;i<chunks.length;i++){
     msg.content+=chunks[i];
     render();
     const ch=chunks[i];
     let delay=24;
-    if(ch==='\\n') delay=95;
+    if(ch==='\n') delay=95;
     else if(/[.!?]/.test(ch)) delay=150;
     else if(/[,;:]/.test(ch)) delay=75;
     await new Promise(r=>setTimeout(r,delay));
