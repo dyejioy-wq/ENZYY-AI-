@@ -14,8 +14,8 @@ export default {
         return Response.json({ error: "Format pesan tidak valid." }, { status: 400 });
       }
 
-      const message = String(body?.message || "").tri{m();
-      if (!message) 
+      const message = String(body?.message || "").trim();
+      if (!message) {
         return Response.json({ error: "Pesan tidak boleh kosong." }, { status: 400 });
       }
 
