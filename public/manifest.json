@@ -1,0 +1,17 @@
+{
+  "id": "com.ezyydyz.enzyyai",
+  "name": "ENZYY AI",
+  "short_name": "ENZYY AI",
+  "description": "ENZYY AI is an intelligent AI assistant created by EZYYDYZ.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "ltr",
+  "lang": "id",
+  "theme_color": "#090611",
+  "background_color": "#090611",
+  "categories": [
+    "productivity"
+  ]
+}
