@@ -41,8 +41,8 @@ button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}
 .bubble{padding:14px 16px;border:1px solid #a855f733;border-radius:17px;background:#171020;line-height:1.7;overflow-wrap:anywhere}.message.user .bubble{background:linear-gradient(120deg,#6826a2,#8b35bd);border-color:#d8b4fe55}
 .bubble p{margin:0 0 10px}.bubble p:last-child{margin:0}.bubble pre{margin:0;padding:18px;overflow:auto;white-space:pre;max-height:65vh;background:#08070d;border:1px solid #ffffff18;border-radius:0 0 14px 14px;font:13px/1.65 ui-monospace,monospace}
 .code-card{margin:14px 0;border:1px solid #a855f788;border-radius:16px;overflow:hidden;background:#09070f;box-shadow:0 0 24px #7e22ce20}.code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:#21152f;border-bottom:1px solid #a855f744}.code-toolbar strong{font-size:12px;color:#d8b4fe}.code-actions{display:flex;gap:7px}.mini{border:1px solid #a855f766;background:#321b49;border-radius:8px;padding:6px 10px;font-size:11px}.mini.preview{background:linear-gradient(120deg,#9333ea,#c026d3);border:0;font-weight:700}
-.code-card pre{border:0;border-radius:0;max-height:460px}.code-card pre code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.7}.code-card .hljs{background:#08070d;color:#e6edf3}.code-card iframe{display:none;width:100%;height:340px;background:white;border:0}.code-card.show-preview iframe{display:block}.code-card.show-preview pre{display:none}
-.typing{color:#d8b4fe}.tools-row{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 0 40px}.tools-row button{border:1px solid #ffffff1b;background:#ffffff08;border-radius:8px;padding:5px 8px;font-size:11px}
+.code-card pre{border:0;border-radius:0;max-height:460px;overflow:auto;scroll-behavior:smooth}.live-code pre{max-height:460px}.code-card pre code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.7}.code-card .hljs{background:#08070d;color:#e6edf3}.code-card iframe{display:none;width:100%;height:340px;background:white;border:0}.code-card.show-preview iframe{display:block}.code-card.show-preview pre{display:none}
+.typing{color:#e9d5ff;display:inline-flex;align-items:center;gap:9px;font-weight:600}.thinking-spinner{width:17px;height:17px;border:2px solid #ffffff30;border-top-color:#c084fc;border-right-color:#a855f7;border-radius:50%;display:inline-block;animation:thinkingSpin .7s linear infinite;box-shadow:0 0 10px #a855f755}@keyframes thinkingSpin{to{transform:rotate(360deg)}}.tools-row{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 0 40px}.tools-row button{border:1px solid #ffffff1b;background:#ffffff08;border-radius:8px;padding:5px 8px;font-size:11px}
 .composer-area{width:calc(100% - 24px);max-width:1080px;margin:0 auto;padding:10px 0 max(12px,env(safe-area-inset-bottom))}
 .composer{border:1px solid #8b4bb3;border-radius:24px;background:#120d1deF;box-shadow:0 0 0 1px #a855f71c,0 14px 48px #0008;padding:10px 12px 9px;transition:.2s}
 .composer:focus-within{border-color:#d8b4fe;box-shadow:0 0 0 3px #a855f722,0 14px 48px #0008}
@@ -81,41 +81,54 @@ function closeSide(){$('sidebar').classList.remove('open');$('overlay').classLis
 function renderRecents(){const q=$('searchChats').value.toLowerCase();$('recents').innerHTML='';chats.filter(c=>!c.temporary&&c.title.toLowerCase().includes(q)).forEach(c=>{const b=document.createElement('button');b.className='recent'+(c.id===activeId?' active':'');const title=document.createElement('span');title.textContent=c.title;const del=document.createElement('span');del.textContent='⋯';del.onclick=e=>{e.stopPropagation();if(confirm('Hapus chat ini?')){chats=chats.filter(x=>x.id!==c.id);if(activeId===c.id)activeId=null;save();if(!activeId)startChat();else render()}};b.append(title,del);b.onclick=()=>{activeId=c.id;temporary=false;render();closeSide()};$('recents').append(b)})}
 function md(text){if(window.marked){marked.setOptions({gfm:true,breaks:true,highlight:function(code,lang){if(window.hljs){const language=hljs.getLanguage(lang)?lang:'plaintext';return hljs.highlight(code,{language,ignoreIllegals:true}).value}return esc(code)}});return marked.parse(text)}return '<p>'+esc(text).replace(/\n/g,'<br>')+'</p>'}
 function addCodePreview(root){root.querySelectorAll('pre code').forEach(code=>{if(window.hljs&&!code.dataset.highlighted){try{hljs.highlightElement(code)}catch(e){}}});root.querySelectorAll('pre').forEach(pre=>{if(pre.parentElement.classList.contains('code-card'))return;const code=pre.querySelector('code');if(!code)return;const lang=(code.className.match(/language-([\w+#.-]+)/)||[])[1]||'CODE';const card=document.createElement('section');card.className='code-card';const bar=document.createElement('div');bar.className='code-toolbar';const label=document.createElement('strong');label.textContent=lang.toUpperCase();const actions=document.createElement('div');actions.className='code-actions';const copy=document.createElement('button');copy.className='mini';copy.textContent='Salin';copy.onclick=()=>copyText(code.textContent);const preview=document.createElement('button');preview.className='mini preview';preview.textContent='▶ Preview';preview.onclick=()=>{if(!/^(html|htm|HTML)$/i.test(lang)){toast('Preview langsung tersedia untuk HTML.');return}const frame=card.querySelector('iframe');frame.srcdoc=code.textContent;card.classList.toggle('show-preview');preview.textContent=card.classList.contains('show-preview')?'‹ Kembali ke kode':'▶ Preview'};actions.append(copy,preview);bar.append(label,actions);const frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');pre.replaceWith(card);card.append(bar,pre,frame)})}
+function previewLiveCode(btn){const card=btn.closest('.code-card');const code=card.querySelector('code').textContent;const lang=(card.querySelector('.code-toolbar strong').textContent||'').toLowerCase();if(!['html','htm'].includes(lang)){toast('Preview langsung tersedia untuk HTML.');return}const frame=card.querySelector('iframe');frame.srcdoc=code;card.classList.toggle('show-preview');btn.textContent=card.classList.contains('show-preview')?'‹ Kembali ke kode':'▶ Preview'}
 function copyText(t){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast('Disalin')).catch(()=>toast('Tidak dapat menyalin'));else{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove();toast('Disalin')}}
-function render(){renderRecents();const c=current();$('topTitle').textContent=c?.title||'ENZYY AI';$('welcome').style.display=c?.messages.length?'none':'block';$('messages').innerHTML='';if(!c)return;c.messages.forEach(m=>{const row=document.createElement('div');row.className='message '+m.role;const face=document.createElement('div');face.className='face';face.textContent=m.role==='user'?'K':'E';const wrap=document.createElement('div');wrap.className='wrap';const bubble=document.createElement('div');bubble.className='bubble';bubble.innerHTML=m.pending?'<span class="typing">✦ ENZYY AI sedang berpikir...</span>':md(m.content||'')+(m.streaming?'<span class="stream-cursor"></span>':'');wrap.append(bubble);row.append(face,wrap);$('messages').append(row);if(!m.pending)addCodePreview(bubble)});$('content').scrollTop=$('content').scrollHeight}
+function render(){renderRecents();const c=current();$('topTitle').textContent=c?.title||'ENZYY AI';$('welcome').style.display=c?.messages.length?'none':'block';$('messages').innerHTML='';if(!c)return;c.messages.forEach(m=>{const row=document.createElement('div');row.className='message '+m.role;const face=document.createElement('div');face.className='face';face.textContent=m.role==='user'?'K':'E';const wrap=document.createElement('div');wrap.className='wrap';const bubble=document.createElement('div');bubble.className='bubble';bubble.innerHTML=m.pending?'<span class="typing"><i class="thinking-spinner"></i> Thinking...</span>':md(m.content||'')+(m.liveCode?'<section class="code-card live-code"><div class="code-toolbar"><strong>'+esc((m.liveCode.lang||'CODE').toUpperCase())+'</strong><div class="code-actions"><button class="mini" type="button" onclick="copyText(this.closest(\'.code-card\').querySelector(\'code\').textContent)">Copy</button><button class="mini preview" type="button" onclick="previewLiveCode(this)">▶ Preview</button></div></div><pre><code class="language-'+esc(m.liveCode.lang||'plaintext')+'">'+esc(m.liveCode.code)+'</code></pre><iframe sandbox="allow-scripts"></iframe></section>':'')+(m.streaming?'<span class="stream-cursor"></span>':'');wrap.append(bubble);row.append(face,wrap);$('messages').append(row);if(!m.pending)addCodePreview(bubble)});$('content').scrollTop=$('content').scrollHeight}
 async function streamText(msg,full){
   msg.pending=false;
   msg.streaming=true;
   msg.content='';
-  const chunks=full.match(/[\s\S]{1,4}/g)||[];
-  for(let i=0;i<chunks.length;i++){
-    msg.content+=chunks[i];
-    render();
-    const ch=chunks[i];
-    let delay=24;
-    if(ch==='\n') delay=95;
-    else if(/[.!?]/.test(ch)) delay=150;
-    else if(/[,;:]/.test(ch)) delay=75;
-    await new Promise(r=>setTimeout(r,delay));
+  msg.liveCode=null;
+  const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const parts=[];
+  const fence=/```([a-zA-Z0-9_+#.-]*)\s*\n([\s\S]*?)```/g;
+  let last=0,match;
+  while((match=fence.exec(full))!==null){
+    if(match.index>last) parts.push({type:'text',value:full.slice(last,match.index)});
+    parts.push({type:'code',lang:match[1]||'plaintext',value:match[2]});
+    last=fence.lastIndex;
+  }
+  if(last<full.length) parts.push({type:'text',value:full.slice(last)});
+  if(!parts.length) parts.push({type:'text',value:full});
+
+  for(const part of parts){
+    if(part.type==='text'){
+      const chars=part.value.match(/[\s\S]{1,3}/g)||[];
+      for(const chunk of chars){
+        msg.content+=chunk;
+        render();
+        await pause(/[.!?]/.test(chunk)?105:18);
+      }
+    }else{
+      msg.liveCode={lang:part.lang,code:''};
+      render();
+      const lines=part.value.match(/[^\n]*\n|[^\n]+$/g)||[];
+      for(const line of lines){
+        msg.liveCode.code+=line;
+        render();
+        // Follow the newest generated line inside the growing code panel.
+        const panel=document.querySelector('.live-code pre');
+        if(panel) panel.scrollTop=panel.scrollHeight;
+        $('content').scrollTop=$('content').scrollHeight;
+        await pause(95);
+      }
+      msg.content+='```'+part.lang+'\n'+part.value+'```';
+      msg.liveCode=null;
+      render();
+    }
   }
   msg.streaming=false;
   render();
 }
 async function sendMessage(text){if(busy||!text.trim())return;if(!current())startChat(temporary);const c=current();const userText=text.trim()+(attachedText?'\n\n[Isi file terlampir]\n'+attachedText:'');attachedText='';c.messages.push({role:'user',content:userText});if(c.title==='Chat baru'||c.title==='Temporary Chat')c.title=text.slice(0,42);c.updated=stamp();$('input').value='';$('input').style.height='auto';busy=true;$('send').disabled=true;const wait={role:'assistant',content:'',pending:true};c.messages.push(wait);render();
-try{const history=c.messages.slice(0,-1).slice(-10).map(m=>({role:m.role,content:m.content}));const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:userText,history})});let data;try{data=await response.json()}catch{throw new Error('Respons server bukan JSON')}if(!response.ok)throw new Error(data.error||'Permintaan gagal');await streamText(wait,data.reply||'AI belum memberikan jawaban.')}
-catch(e){wait.pending=false;wait.content='Terjadi kesalahan: '+e.message;render()}
-finally{c.updated=stamp();if(!c.temporary)save();busy=false;$('send').disabled=false;render();$('input').focus()}}
-$('form').addEventListener('submit',e=>{e.preventDefault();sendMessage($('input').value)});
-$('input').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,130)+'px'});
-$('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('form').requestSubmit()}});
-$('newChat').onclick=()=>startChat(false);$('tempChat').onclick=()=>startChat(true);$('searchChats').oninput=renderRecents;
-$('menuBtn').onclick=()=>{$('sidebar').classList.add('open');$('overlay').classList.add('show')};$('overlay').onclick=closeSide;
-$('attachBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>150000) {toast('File terlalu besar (maks. 150 KB untuk lampiran teks).');return}attachedText=await f.text();$('input').value+=`[File: ${f.name}] `;toast('File dilampirkan: '+f.name);e.target.value=''};
-$('toolsBtn').onclick=()=>$('toolMenu').classList.toggle('show');
-$('toolExplain').onclick=()=>{ $('input').value='Jelaskan kode berikut secara rinci: '+$('input').value; $('toolMenu').classList.remove('show');$('input').focus()};
-$('toolImprove').onclick=()=>{$('input').value='Periksa dan perbaiki kode berikut tanpa mengubah fungsi yang diminta: '+$('input').value;$('toolMenu').classList.remove('show');$('input').focus()};
-$('toolSummarize').onclick=()=>{$('input').value='Ringkas dan jelaskan poin penting berikut: '+$('input').value;$('toolMenu').classList.remove('show');$('input').focus()};
-const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
-$('micBtn').onclick=()=>{if(!Speech){toast('Dikte suara tidak didukung browser ini.');return}const rec=new Speech();rec.lang='id-ID';rec.onresult=e=>{$('input').value+=e.results[0][0].transcript;$('input').focus()};rec.onerror=()=>toast('Mikrofon tidak dapat digunakan.');rec.start()};
-load();if(chats.length){activeId=chats[0].id;temporary=false}else startChat(false);render();
-</script></body></html>
+try{const history=c.messages.slice(0,-1).slice(-10).map(m=>({role:m.role,content:m.content}));const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:
