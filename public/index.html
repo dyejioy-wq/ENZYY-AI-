@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#08060d">
 <title>ENZYY AI</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#08060d;--panel:#100c17;--panel2:#171020;--line:#ffffff18;--muted:#a99bb8;--purple:#a855f7;--pink:#e879f9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f8f3ff;font-family:Inter,system-ui,Arial,sans-serif;height:100dvh;overflow:hidden}
@@ -27,14 +28,14 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .welcome{text-align:center;margin:auto auto 24px;max-width:620px}.orb-wrap{height:130px;display:grid;place-items:center;position:relative;margin:0 auto 6px}.orb{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5d0fe,#c084fc 22%,#7e22ce 48%,#2e1065 72%);box-shadow:0 0 28px #a855f7,0 0 75px #7e22ce88,inset -10px -12px 25px #16052d;animation:pulse 3s ease-in-out infinite}.ring{position:absolute;width:128px;height:46px;border:2px solid #c084fc99;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 15px #a855f7;animation:spin 8s linear infinite}.ring.r2{width:146px;height:60px;transform:rotate(55deg);border-color:#e879f966;animation-direction:reverse}
 @keyframes pulse{50%{transform:scale(1.07);filter:brightness(1.2)}}@keyframes spin{to{rotate:360deg}}
 .welcome h1{font-size:clamp(30px,6vw,46px);margin:0;background:linear-gradient(90deg,#fff,#d8b4fe,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1.5px}.welcome p{color:#c4b5d0;margin:8px 0 12px}.badge{display:inline-block;border:1px solid #a855f755;background:#a855f714;color:#d8b4fe;border-radius:30px;padding:6px 12px;font-size:11px}
-.messages{width:min(100%,820px);display:flex;flex-direction:column;gap:18px;padding:8px 0 24px;margin:0 auto}.message{display:flex;gap:11px;align-items:flex-start;max-width:100%}.message.user{justify-content:flex-end}.message .face{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:#32134a;color:#e9d5ff;font-size:12px;font-weight:800}.message.user .face{order:2;background:linear-gradient(135deg,#9333ea,#c026d3);color:white}.bubble{max-width:min( min(720px, calc(100% - 45px)), 88%);padding:12px 15px;border-radius:17px;line-height:1.65;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}.message.assistant .bubble{background:#171020;border:1px solid #a855f733}.message.user .bubble{background:linear-gradient(120deg,#7025b5,#9333ea);color:white}.bubble pre{white-space:pre;overflow:auto;background:#09070d;border:1px solid #ffffff20;border-radius:10px;padding:12px;font-size:12px}.bubble code{font-family:ui-monospace,monospace}.msg-tools{display:flex;gap:6px;margin:6px 0 0 41px}.small-btn{font-size:11px;padding:5px 8px;color:#bbaec8}.msg-tools{flex-wrap:wrap}.message-wrap{max-width:100%;min-width:0}.message.user .message-wrap{display:flex;flex-direction:column;align-items:flex-end}.message.assistant .message-wrap{flex:1}.message .bubble pre{white-space:pre;overflow:auto;max-width:100%;}.message .bubble pre code{white-space:pre}.edit-box{width:100%;min-height:90px;background:#100c17;color:#fff;border:1px solid #a855f7;border-radius:12px;padding:10px;line-height:1.5}.tool-danger{color:#fca5a5}
+.messages{width:min(100%,820px);display:flex;flex-direction:column;gap:18px;padding:8px 0 24px;margin:0 auto}.message{display:flex;gap:11px;align-items:flex-start;max-width:100%}.message.user{justify-content:flex-end}.message .face{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:#32134a;color:#e9d5ff;font-size:12px;font-weight:800}.message.user .face{order:2;background:linear-gradient(135deg,#9333ea,#c026d3);color:white}.bubble{max-width:100%;width:100%;padding:15px 16px;border-radius:17px;line-height:1.78;font-size:16px;overflow-wrap:anywhere;white-space:normal;min-width:0}.message.assistant .bubble{font-size:16px}.bubble p{margin:0 0 12px}.bubble p:last-child{margin-bottom:0}.bubble h1,.bubble h2,.bubble h3{line-height:1.3;margin:18px 0 9px}.bubble h1{font-size:1.45em}.bubble h2{font-size:1.25em}.bubble h3{font-size:1.1em}.bubble ul,.bubble ol{padding-left:23px;margin:8px 0}.bubble li{margin:4px 0}.bubble blockquote{border-left:3px solid #a855f7;margin:10px 0;padding:4px 12px;color:#cbb9dc}.bubble a{color:#c084fc}.bubble table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}.bubble th,.bubble td{border:1px solid #ffffff25;padding:7px 10px}.bubble pre{display:block;width:100%;max-width:100%;white-space:pre;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;margin:12px 0 4px;background:#08070d;border:1px solid #ffffff20;border-radius:12px;padding:14px;font-size:13px;line-height:1.6}.code-head{display:flex;align-items:center;justify-content:space-between;background:#21172c;border:1px solid #ffffff20;border-bottom:0;border-radius:12px 12px 0 0;padding:7px 11px;color:#cbb9dc;font-size:11px}.code-head+pre{margin-top:0;border-radius:0 0 12px 12px}.code-card{display:block;width:100%;max-width:100%;min-width:0;margin:14px 0 8px;border:1px solid #8b45c6;border-radius:14px;overflow:hidden;background:#08070d;box-shadow:0 0 0 1px #a855f718,0 8px 28px #0005}.code-card .code-head{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;padding:9px 11px;background:linear-gradient(100deg,#261631,#171020);border:0;border-bottom:1px solid #ffffff20;border-radius:0;color:#e9d5ff}.code-language{font-size:11px;font-weight:700;letter-spacing:.8px}.code-actions{display:flex;gap:7px;align-items:center}.code-action{border:1px solid #a855f766;background:#351b4b;color:#f3e8ff;border-radius:8px;padding:6px 10px;font-size:11px;white-space:nowrap}.code-action:active{transform:scale(.97)}.code-card pre{display:block;width:100%;max-width:100%;margin:0!important;border:0!important;border-radius:0!important;background:#09070d!important;padding:14px!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}.code-card pre code{display:block;min-width:max-content}.code-preview{display:block;width:100%;height:360px;border:0;border-top:1px solid #ffffff25;background:#fff}.code-preview[hidden]{display:none}.bubble code:not(pre code){background:#ffffff13;padding:2px 5px;border-radius:5px;font-size:.92em}.thinking{display:flex;align-items:center;gap:10px;color:#d8b4fe;font-size:14px;padding:7px 0}.thinking-orb{width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8b4fe 35%,#9333ea 75%);box-shadow:0 0 8px #c084fc,0 0 18px #9333ea;animation:thinkPulse 1.15s ease-in-out infinite}@keyframes thinkPulse{50%{transform:scale(.72);opacity:.55;box-shadow:0 0 4px #c084fc}}.thinking .dots span{display:inline-block;animation:dot 1.2s infinite;opacity:.25}.thinking .dots span:nth-child(2){animation-delay:.2s}.thinking .dots span:nth-child(3){animation-delay:.4s}@keyframes dot{50%{opacity:1;transform:translateY(-2px)}}.typing-cursor:after{content:"▋";color:#c084fc;animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:0}}.message.assistant .bubble{background:#171020;border:1px solid #a855f733}.message.user .bubble{background:linear-gradient(120deg,#7025b5,#9333ea);color:white}.bubble pre{white-space:pre;overflow:auto;background:#09070d;border:1px solid #ffffff20;border-radius:10px;padding:12px;font-size:13px}.bubble code{font-family:ui-monospace,monospace}.msg-tools{display:flex;gap:6px;margin:6px 0 0 41px}.small-btn{font-size:11px;padding:5px 8px;color:#bbaec8}.msg-tools{flex-wrap:wrap}.message-wrap{max-width:100%;min-width:0}.message.user .message-wrap{display:flex;flex-direction:column;align-items:flex-end}.message.assistant .message-wrap{flex:1}.message .bubble pre{white-space:pre;overflow:auto;max-width:100%;}.message .bubble pre code{white-space:pre}.message.assistant .message-wrap{width:min(100%,760px)}.message.assistant .bubble{width:100%}.edit-box{width:100%;min-height:90px;background:#100c17;color:#fff;border:1px solid #a855f7;border-radius:12px;padding:10px;line-height:1.5}.tool-danger{color:#fca5a5}
 .composer-area{width:min(100%,820px);margin:0 auto;padding:10px 0 max(12px,env(safe-area-inset-bottom));}.composer{display:flex;align-items:flex-end;gap:9px;padding:10px;background:#171020;border:1px solid #684080;border-radius:19px;box-shadow:0 12px 45px #0007}.composer:focus-within{border-color:#c084fc;box-shadow:0 0 0 3px #a855f722,0 12px 45px #0007}
 textarea{flex:1;resize:none;min-height:42px;max-height:160px;border:0;background:transparent;color:white;padding:10px 4px;outline:none;font:inherit;line-height:1.45}
 .send{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#9333ea,#c026d3);font-weight:900;border:0}.send:disabled{opacity:.5}.composer-note{text-align:center;color:#84758f;font-size:10px;margin:8px 0 0}
 .empty-note{color:#8f819c;font-size:12px;text-align:center;padding:22px 8px}
 .mobile-overlay{display:none}
 .modal-backdrop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:20;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(100%,380px);background:#171020;border:1px solid #ffffff22;border-radius:17px;padding:18px;box-shadow:0 20px 70px #000b}.modal h3{margin:0 0 12px}.modal input{width:100%;padding:11px;border:1px solid #684080;border-radius:10px;background:#09070d;color:white}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.modal-actions button{padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:#ffffff0d}.modal-actions .ok{background:#9333ea;border:0}
-@media(max-width:760px){.sidebar{position:fixed;inset:0 auto 0 0;transform:translateX(-102%);box-shadow:15px 0 50px #0008}.sidebar.open{transform:translateX(0)}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:4}.topbar{padding:0 13px}.content{padding:14px 14px 4px}.welcome{margin:auto auto 18px}.composer-area{padding-left:0;padding-right:0}.credit{font-size:9px}}
+@media(max-width:760px){.code-card{width:100%;margin:12px 0}.code-card pre{font-size:12px!important;padding:11px!important}.code-preview{height:320px}.bubble{font-size:16px;padding:14px 13px}.bubble pre{font-size:12px;padding:11px}.code-head{max-width:100%}.message.assistant .message-wrap{width:calc(100% - 41px)}.message{gap:8px}.messages{width:100%}.sidebar{position:fixed;inset:0 auto 0 0;transform:translateX(-102%);box-shadow:15px 0 50px #0008}.sidebar.open{transform:translateX(0)}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:4}.topbar{padding:0 13px}.content{padding:14px 14px 4px}.welcome{margin:auto auto 18px}.composer-area{padding-left:0;padding-right:0}.credit{font-size:9px}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 </head>
@@ -79,15 +80,61 @@ function makeChat(temp=false){isTemporary=temp;const c={id:uid(),title:temp?'Tem
 function toast(msg){const el=document.createElement('div');el.textContent=msg;el.style.cssText='position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#30233d;border:1px solid #ffffff30;padding:10px 15px;border-radius:12px;z-index:30;font-size:12px';document.body.append(el);setTimeout(()=>el.remove(),2200)}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function formatText(s){
- let t=esc(s);
- t=t.replace(/```([\w-]*)\n?([\s\S]*?)```/g,(_,lang,code)=>{
-   const safeLang=/^[\w+-]+$/.test(lang)?lang.toLowerCase():'plaintext';
-   return '<pre><code class="language-'+safeLang+'">'+code+'</code></pre>';
+ if(window.marked){marked.setOptions({gfm:true,breaks:true});return marked.parse(String(s));}
+ return '<p>'+esc(s).replace(/\n/g,'<br>')+'</p>';
+}
+function enhanceCode(root){
+ root.querySelectorAll('pre code').forEach(code=>{
+  if(code.dataset.ready)return;
+  code.dataset.ready='1';
+  const pre=code.parentElement;
+  const lang=(code.className.match(/language-([\w+-]+)/)||[])[1]||'CODE';
+  const card=document.createElement('section');
+  card.className='code-card';
+  const head=document.createElement('div');
+  head.className='code-head';
+  const label=document.createElement('span');
+  label.className='code-language';
+  label.textContent=lang.toUpperCase();
+  const actions=document.createElement('div');
+  actions.className='code-actions';
+  if(['html','htm','xhtml'].includes(lang.toLowerCase())){
+   const preview=document.createElement('button');
+   preview.className='code-action preview-action';
+   preview.textContent='◉ Preview';
+   preview.type='button';
+   preview.setAttribute('aria-expanded','false');
+   preview.onclick=()=>{
+    let frame=card.querySelector('.code-preview');
+    if(frame){
+     const isOpen=frame.hidden;
+     frame.hidden=!isOpen;
+     preview.textContent=isOpen?'⌕ Hide Preview':'◉ Preview';
+     preview.setAttribute('aria-expanded',String(isOpen));
+     return;
+    }
+    frame=document.createElement('iframe');
+    frame.className='code-preview';
+    frame.title='Pratinjau HTML';
+    frame.setAttribute('sandbox','allow-scripts');
+    frame.srcdoc=code.textContent;
+    card.append(frame);
+    preview.textContent='⌕ Hide Preview';
+    preview.setAttribute('aria-expanded','true');
+   };
+   actions.append(preview);
+  }
+  const copy=document.createElement('button');
+  copy.className='code-action';
+  copy.type='button';
+  copy.textContent='▢ Salin';
+  copy.onclick=()=>copyText(code.textContent);
+  actions.append(copy);
+  head.append(label,actions);
+  pre.parentNode.insertBefore(card,pre);
+  card.append(head,pre);
+  if(window.hljs)hljs.highlightElement(code);
  });
- t=t.replace(/`([^`]+)`/g,'<code>$1</code>');
- t=t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
- t=t.replace(/\n/g,'<br>');
- return t;
 }
 function copyText(text){
  if(navigator.clipboard && navigator.clipboard.writeText){
@@ -115,15 +162,20 @@ function editMessage(chatId,index){
  c.messages=c.messages.slice(0,index);c.messages.push({role:'user',content:value});
  c.updated=now();if(!c.temporary)save();render();resendEdited(value,c);
 }
+async function revealAnswer(message,full,c){
+ message.thinking=false;message.content='';renderMessages();
+ const chunks=full.match(/[\s\S]{1,3}/g)||[];
+ for(let i=0;i<chunks.length;i++){message.content+=chunks[i];if(i%3===0||i===chunks.length-1){renderMessages();await new Promise(r=>setTimeout(r,12));}}
+}
 async function resendEdited(message,c){
  if(busy)return;busy=true;$('send').disabled=true;
- const waiting={role:'assistant',content:'ENZYY AI sedang berpikir…'};c.messages.push(waiting);renderMessages();
+ const waiting={role:'assistant',content:'',thinking:true};c.messages.push(waiting);renderMessages();
  try{
    const history=c.messages.slice(0,-2).slice(-10);
    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history})});
    let data;try{data=await res.json()}catch{throw new Error('Respons server tidak valid')}
    if(!res.ok)throw new Error(data.error||'Permintaan gagal');
-   waiting.content=data.reply||'Tidak ada jawaban.';
+   await revealAnswer(waiting,data.reply||'Tidak ada jawaban.',c);
  }catch(err){waiting.content='Terjadi kesalahan: '+err.message}
  finally{c.updated=now();if(!c.temporary)save();busy=false;$('send').disabled=false;render()}
 }
@@ -134,32 +186,4 @@ function renderMessages(){
  c.messages.forEach((m,i)=>{
    const row=document.createElement('div');row.className='message '+(m.role==='user'?'user':'assistant');
    const face=document.createElement('div');face.className='face';face.textContent=m.role==='user'?'K':'E';
-   const wrap=document.createElement('div');wrap.className='message-wrap';
-   const bubble=document.createElement('div');bubble.className='bubble';bubble.innerHTML=formatText(m.content);
-   wrap.append(bubble,messageTools(c,i,m));row.append(face,wrap);box.append(row);
- });
- if(window.hljs){box.querySelectorAll('pre code').forEach(el=>window.hljs.highlightElement(el))}
- $('content').scrollTop=$('content').scrollHeight;
-}
-function renderRecents(){const q=$('searchChats').value.toLowerCase().trim(),list=$('recents');list.innerHTML='';const filtered=chats.filter(c=>!c.archived&&!c.temporary&&c.title.toLowerCase().includes(q));if(!filtered.length){list.innerHTML='<div class="empty-note">'+(q?'Tidak ada chat ditemukan.':'Belum ada percakapan.')+'</div>';return}
- filtered.forEach(c=>{const row=document.createElement('div');row.className='recent-item'+(c.id===activeId?' active':'');const title=document.createElement('span');title.className='recent-title';title.textContent=c.title;title.onclick=()=>{activeId=c.id;isTemporary=false;render();closeSidebar()};const menu=document.createElement('button');menu.className='recent-menu';menu.textContent='⋯';menu.onclick=e=>{e.stopPropagation();showChatMenu(c.id)};row.append(title,menu);list.append(row)})}
-function render(){renderRecents();renderMessages();$('topTitle')?.replaceChildren(document.createTextNode(current()?.title||'ENZYY AI'))}
-function showChatMenu(id){const c=chats.find(x=>x.id===id);if(!c)return;openModal('Opsi percakapan',`<button class="side-action" id="renameAction">✎ Rename chat</button><button class="side-action" id="archiveAction">▣ Archive chat</button><button class="side-action" id="deleteAction" style="color:#fca5a5">⌫ Delete chat</button>`,()=>{});$('renameAction').onclick=()=>{openModal('Rename chat',`<input id="renameInput" value="${esc(c.title)}" maxlength="80">`,()=>{c.title=$('renameInput').value.trim()||'Chat baru';c.updated=now();save();render()})};$('archiveAction').onclick=()=>{c.archived=true;if(activeId===id)activeId=null;save();render();closeModal()};$('deleteAction').onclick=()=>{chats=chats.filter(x=>x.id!==id);if(activeId===id)activeId=null;save();render();closeModal()}}
-function openModal(title,html,onOk){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modal').classList.add('show');modalAction=onOk}
-function closeModal(){$('modal').classList.remove('show');modalAction=null}
-$('modalCancel').onclick=closeModal;$('modalOk').onclick=()=>{if(modalAction)modalAction();closeModal()};
-$('newChat').onclick=()=>makeChat(false);$('tempChat').onclick=()=>makeChat(true);$('searchChats').addEventListener('input',renderRecents);
-$('settingsBtn').onclick=()=>openModal('Settings',`<p style="color:#bbaec8;font-size:13px;line-height:1.6">ENZYY AI · Created by EZYYDYZ<br>Riwayat percakapan disimpan di penyimpanan browser pada perangkat ini.<br><br><button class="side-action" id="clearHistory" style="color:#fca5a5">Hapus semua riwayat chat</button></p>`,()=>{}); 
-$('modalBody').addEventListener('click',e=>{if(e.target.id==='clearHistory'){if(confirm('Hapus semua riwayat percakapan?')){chats=[];activeId=null;save();render();closeModal()}}});
-function openSidebar(){$('sidebar').classList.add('open');$('overlay').classList.add('show')}function closeSidebar(){$('sidebar').classList.remove('open');$('overlay').classList.remove('show')}
-$('menuBtn').onclick=openSidebar;$('closeSide').onclick=closeSidebar;$('overlay').onclick=closeSidebar;
-async function submit(e){e.preventDefault();if(busy)return;const message=$('input').value.trim();if(!message)return;
- if(!current())makeChat(isTemporary);const c=current();if(!c)return;c.messages.push({role:'user',content:message});if(c.title==='Chat baru'||c.title==='Temporary Chat')c.title=message.slice(0,42)+(message.length>42?'…':'');c.updated=now();$('input').value='';busy=true;$('send').disabled=true;render();const waiting={role:'assistant',content:'ENZYY AI sedang berpikir…'};c.messages.push(waiting);renderMessages();
- try{const history=c.messages.slice(0,-1).slice(-10);const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history})});let data;try{data=await res.json()}catch{throw new Error('Respons server tidak valid')};if(!res.ok)throw new Error(data.error||'Permintaan gagal');waiting.content=data.reply||'Tidak ada jawaban.'}
- catch(err){waiting.content='Terjadi kesalahan: '+err.message}
- finally{c.updated=now();if(!c.temporary)save();busy=false;$('send').disabled=false;render();$('input').focus()}
-}
-$('form').addEventListener('submit',submit);$('input').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,160)+'px'});$('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('form').requestSubmit()}});
-load();if(chats.length){activeId=chats.find(c=>!c.archived)?.id||null}if(!activeId)makeChat(false);else render();
-</script>
-</body></html>
+   const wrap=document.
