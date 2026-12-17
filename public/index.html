@@ -1,9 +1,8 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <link rel="manifest" href="/manifest.json">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090611"><title>ENZYY AI</title>
+<meta name="theme-color" content="#090611"><title>ENZYY AI — Ciptaan EZYYDYZ</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
@@ -67,8 +66,8 @@ textarea{display:block;width:100%;min-height:43px;max-height:130px;resize:none;b
 <aside class="sidebar" id="sidebar"><div class="brand">ENZYY<span> AI</span></div>
 <button class="side-btn primary" id="newChat">＋ New Chat</button><button class="side-btn" id="tempChat">◌ Temporary Chat</button>
 <input class="search" id="searchChats" placeholder="⌕ Cari recent..." autocomplete="off"><div class="label">RECENTS</div><div class="recents" id="recents"></div>
-<div class="profile">EZYYDYZ<br><small>Creator · ENZYY AI</small></div></aside><div class="overlay" id="overlay"></div>
-<main class="main"><header class="topbar"><div class="top-left"><button class="icon-btn" id="menuBtn">☰</button><b id="topTitle">ENZYY AI</b></div><span class="credit">CREATED BY EZYYDYZ</span></header>
+<div class="profile">EZYYDYZ<br><small>Ciptaannya ENZYY AI · EZYYDYZ</small></div></aside><div class="overlay" id="overlay"></div>
+<main class="main"><header class="topbar"><div class="top-left"><button class="icon-btn" id="menuBtn">☰</button><b id="topTitle">ENZYY AI</b></div><span class="credit">CIPTAANNYA ENZYY AI · EZYYDYZ</span></header>
 <div class="content" id="content"><section class="welcome" id="welcome"><div class="orb-wrap"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="energy"></div><div class="orb"></div><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i></div><h1>ENZYY AI</h1><p>Apa yang bisa saya bantu?</p></section><div class="messages" id="messages"></div></div>
 <div class="composer-area"><div class="tool-menu" id="toolMenu"><button id="toolExplain">✦ Jelaskan kode</button><button id="toolImprove">⚡ Perbaiki kode</button><button id="toolSummarize">▤ Ringkas</button></div>
 <form class="composer" id="form"><textarea id="input" rows="1" placeholder="Tanyakan apa saja..." required></textarea><div class="composer-tools">
@@ -126,9 +125,4 @@ $('menuBtn').onclick=()=>{$('sidebar').classList.add('open');$('overlay').classL
 $('attachBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>150000) {toast('File terlalu besar (maks. 150 KB untuk lampiran teks).');return}attachedText=await f.text();$('input').value+=`[File: ${f.name}] `;toast('File dilampirkan: '+f.name);e.target.value=''};
 $('toolsBtn').onclick=()=>$('toolMenu').classList.toggle('show');
 $('toolExplain').onclick=()=>{ $('input').value='Jelaskan kode berikut secara rinci: '+$('input').value; $('toolMenu').classList.remove('show');$('input').focus()};
-$('toolImprove').onclick=()=>{$('input').value='Periksa dan perbaiki kode berikut tanpa mengubah fungsi yang diminta: '+$('input').value;$('toolMenu').classList.remove('show');$('input').focus()};
-$('toolSummarize').onclick=()=>{$('input').value='Ringkas dan jelaskan poin penting berikut: '+$('input').value;$('toolMenu').classList.remove('show');$('input').focus()};
-const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
-$('micBtn').onclick=()=>{if(!Speech){toast('Dikte suara tidak didukung browser ini.');return}const rec=new Speech();rec.lang='id-ID';rec.onresult=e=>{$('input').value+=e.results[0][0].transcript;$('input').focus()};rec.onerror=()=>toast('Mikrofon tidak dapat digunakan.');rec.start()};
-load();if(chats.length){activeId=chats[0].id;temporary=false}else startChat(false);render();
-</script></body></html>
+$('toolImprove').onclick=()=>{$('input').value='Periksa dan perbaiki kode berikut tanpa mengubah fungsi yang diminta: '+$('input').value;$('toolMenu').classList
