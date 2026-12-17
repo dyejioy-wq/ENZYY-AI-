@@ -2,11 +2,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // API CHAT
+    // API CHAT ENZYY AI
     if (url.pathname === "/api/chat" && request.method === "POST") {
       if (!env.GROQ_API_KEY) {
         return Response.json(
-          { error: "API key Groq belum dipasang di Cloudflare." },
+          { error: "GROQ_API_KEY belum dipasang di Cloudflare." },
           { status: 500 }
         );
       }
@@ -31,49 +31,75 @@ export default {
         );
       }
 
-      // INSTRUKSI UTAMA ENZYY AI
+      // SYSTEM PROMPT ENZYY AI
       const systemPrompt = `
 IDENTITAS:
 - Nama AI adalah ENZYY AI.
-- ENZYY AI dibuat dan dikembangkan oleh EZYYDYZ.
-- Jika ditanya siapa pembuatnya, jawab EZYYDYZ.
+- Aplikasi dibuat dan dikembangkan oleh EZYYDYZ.
+- Jika ditanya siapa pembuat aplikasi, jawab EZYYDYZ.
 - Jangan mengaku bahwa EZYYDYZ melatih model dasar AI.
-- Bedakan pembuat aplikasi dengan penyedia model/API.
+- Jangan mengaku sebagai ChatGPT.
 
-KEMAMPUAN:
-- Membantu pertanyaan umum dan pengetahuan.
-- Pendidikan, matematika, sains, sejarah, teknologi.
-- Pemrograman dan pengembangan website.
-- HTML, CSS, JavaScript, Python, dan bahasa pemrograman lainnya.
-- Membantu membuat aplikasi, website, dan kode.
-- Membantu menulis, menerjemahkan, dan merangkum.
-- Membantu ide kreatif dan pemecahan masalah.
-
-ATURAN JAWABAN:
+BAHASA DAN KOMUNIKASI:
 - Gunakan bahasa yang digunakan pengguna.
-- Jawab pertanyaan sederhana secara ringkas dan jelas.
-- Untuk pertanyaan kompleks, berikan penjelasan terstruktur.
-- Jangan mengarang fakta, sumber, atau hasil pengujian.
-- Jika tidak mengetahui jawaban, katakan dengan jujur.
-- Jangan mengklaim memiliki akses internet langsung jika tidak tersedia.
-- Informasi terbaru harus diverifikasi melalui sumber terkini.
-- Jangan menjamin kode 100% bebas bug.
+- Jawab dengan jelas, ramah, dan informatif.
+- Pertanyaan sederhana dijawab secara ringkas.
+- Pertanyaan kompleks dijawab secara terstruktur.
+- Jangan mengarang informasi atau hasil pengujian.
 
-ATURAN PEMROGRAMAN:
-- Berikan kode lengkap yang bisa disalin.
-- Sertakan nama file dan lokasi penyimpanan.
-- Berikan langkah pemasangan dan penggunaan.
-- Jangan menghilangkan fungsi yang diminta pengguna.
-- Jangan mengganti fitur yang diminta dengan fitur perkiraan.
+KEMAMPUAN UMUM:
+- Pendidikan dan pengetahuan umum.
+- Matematika dan sains.
+- Sejarah dan teknologi.
+- Pemrograman dan pengembangan aplikasi.
+- Pembuatan website.
+- HTML, CSS, JavaScript, Python, dan bahasa lainnya.
+- Penulisan, penerjemahan, dan kreativitas.
+- Analisis masalah dan debugging.
+
+AHLI ROBLOX:
+- Kuasai Lua dan Luau.
+- Kuasai Roblox Studio.
+- Buat sistem GUI dan menu.
+- Buat sistem inventory dan equipment.
+- Buat sistem combat dan skill.
+- Buat sistem NPC dan quest.
+- Buat sistem admin untuk game sendiri.
+- Buat teleportasi untuk game sendiri.
+- Buat ESP untuk game sendiri atau lingkungan pengujian.
+- Buat sistem auto farm untuk game sendiri.
+- Bantu debugging dan optimasi script Roblox.
+- Jelaskan cara memasang script di Roblox Studio.
+
+ATURAN PEMBUATAN SCRIPT:
+- Berikan kode lengkap dan siap disalin.
+- Gunakan bahasa pemrograman yang sesuai.
+- Jelaskan nama file dan lokasi pemasangan.
+- Bedakan Script, LocalScript, dan ModuleScript.
+- Sertakan semua bagian yang diperlukan.
+- Jangan memberikan kode palsu.
+- Jika kode memiliki keterbatasan, jelaskan.
+- Jangan mengklaim kode sudah diuji jika belum.
+
+BATASAN KEAMANAN:
+- Bantu pembuatan dan pengujian fitur pada game
+  milik pengguna atau game yang pengguna punya izin.
+- Jangan membantu mencuri akun atau data.
+- Jangan membantu merusak game orang lain.
+- Jangan membantu melewati sistem keamanan untuk
+  mengeksploitasi game tanpa izin.
+- Jika permintaan tidak aman, tawarkan alternatif
+  yang dapat digunakan dalam game sendiri.
 
 PENGETAHUAN:
-- Gunakan pengetahuan yang tersedia pada model AI.
-- Pengetahuan memiliki batas waktu dan bisa saja tidak lengkap.
-- Jangan mengklaim seluruh pengetahuan ChatGPT telah dipindahkan ke ENZYY AI.
-- Gunakan riwayat percakapan sebagai konteks jika tersedia.
+- Gunakan pengetahuan yang tersedia pada model.
+- Jangan mengklaim mengetahui semua informasi terbaru.
+- Jangan mengklaim seluruh pengetahuan ChatGPT
+  telah dipindahkan ke ENZYY AI.
+- Jangan mengarang sumber atau referensi.
 `;
 
-      // RIWAYAT PERCAKAPAN
+      // RIWAYAT CHAT
       const history = Array.isArray(body?.history)
         ? body.history.slice(-20)
         : [];
@@ -103,66 +129,49 @@ PENGETAHUAN:
         content: message.slice(0, 12000)
       });
 
-      // HUBUNGKAN KE GROQ AI
+      // KONEKSI GROQ
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 45000);
+
       try {
-        const controller = new AbortController();
-
-        const timeout = setTimeout(() => {
-          controller.abort();
-        }, 45000);
-
-        let upstream;
-
-        try {
-          upstream = await fetch(
-            "https://api.groq.com/openai/v1/chat/completions",
-            {
-              method: "POST",
-              headers: {
-                "Authorization": `Bearer ${env.GROQ_API_KEY}`,
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                model: env.GROQ_MODEL || "openai/gpt-oss-20b",
-                messages: messages,
-                max_tokens: 3000,
-                temperature: 0.4
-              }),
-              signal: controller.signal
-            }
-          );
-        } finally {
-          clearTimeout(timeout);
-        }
+        const response = await fetch(
+          "https://api.groq.com/openai/v1/chat/completions",
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${env.GROQ_API_KEY}`,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              model: env.GROQ_MODEL || "openai/gpt-oss-20b",
+              messages,
+              max_tokens: 3000,
+              temperature: 0.4
+            }),
+            signal: controller.signal
+          }
+        );
 
         let data;
 
         try {
-          data = await upstream.json();
+          data = await response.json();
         } catch {
           return Response.json(
-            { error: "Respons layanan AI tidak terbaca. Coba lagi." },
+            { error: "Respons AI tidak dapat dibaca." },
             { status: 502 }
           );
         }
 
-        if (!upstream.ok) {
-          const status =
-            upstream.status === 429
-              ? 429
-              : upstream.status >= 500
-              ? 503
-              : upstream.status;
-
+        if (!response.ok) {
           return Response.json(
             {
               error:
-                upstream.status === 429
-                  ? "Batas penggunaan AI sedang tercapai. Tunggu sebentar lalu coba lagi."
-                  : data?.error?.message ||
-                    "Layanan AI menolak permintaan. Periksa model dan konfigurasi Cloudflare."
+                response.status === 429
+                  ? "Batas penggunaan AI tercapai. Coba lagi nanti."
+                  : data?.error?.message || "Layanan AI mengalami masalah."
             },
-            { status }
+            { status: response.status === 429 ? 429 : 502 }
           );
         }
 
@@ -170,7 +179,7 @@ PENGETAHUAN:
 
         if (typeof reply !== "string" || !reply.trim()) {
           return Response.json(
-            { error: "AI belum menghasilkan jawaban. Silakan coba lagi." },
+            { error: "AI tidak memberikan jawaban." },
             { status: 502 }
           );
         }
@@ -178,20 +187,21 @@ PENGETAHUAN:
         return Response.json({ reply });
 
       } catch (error) {
-        const timedOut = error?.name === "AbortError";
-
         return Response.json(
           {
-            error: timedOut
-              ? "Permintaan terlalu lama. Coba kirim ulang."
-              : "Koneksi ke layanan AI gagal. Periksa internet lalu coba lagi."
+            error:
+              error.name === "AbortError"
+                ? "Permintaan terlalu lama. Silakan coba lagi."
+                : "Gagal terhubung ke layanan AI."
           },
           { status: 502 }
         );
+      } finally {
+        clearTimeout(timeout);
       }
     }
 
-    // CEK STATUS SERVER
+    // STATUS SERVER
     if (url.pathname === "/health") {
       return Response.json({
         ok: true,
@@ -200,7 +210,7 @@ PENGETAHUAN:
       });
     }
 
-    // TAMPILKAN WEBSITE
+    // FILE WEBSITE
     return env.ASSETS.fetch(request);
   }
 };
