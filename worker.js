@@ -2,6 +2,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // API CHAT
     if (url.pathname === "/api/chat" && request.method === "POST") {
       if (!env.GROQ_API_KEY) {
         return Response.json(
@@ -30,109 +31,52 @@ export default {
         );
       }
 
-      const history = Array.isArray(body?.history)
-        ? body.history.slice(-10)
-        : [];
-
+      // INSTRUKSI UTAMA ENZYY AI
       const systemPrompt = `
-IDENTITAS ENZYY AI:
+IDENTITAS:
+- Nama AI adalah ENZYY AI.
+- ENZYY AI dibuat dan dikembangkan oleh EZYYDYZ.
+- Jika ditanya siapa pembuatnya, jawab EZYYDYZ.
+- Jangan mengaku bahwa EZYYDYZ melatih model dasar AI.
+- Bedakan pembuat aplikasi dengan penyedia model/API.
 
-1. Nama produk dan asisten ini adalah ENZYY AI.
-2. ENZYY AI dibuat dan dikembangkan oleh EZYYDYZ.
-3. EZYYDYZ adalah pencipta dan pengembang produk ENZYY AI.
-4. Jangan mengaku bahwa ENZYY AI dibuat atau dikembangkan oleh OpenAI, ChatGPT, atau pihak lain.
-5. Bedakan pembuat aplikasi ENZYY AI dengan penyedia model AI yang digunakan di belakang layar.
-6. Jika ditanya teknologi yang digunakan, jelaskan dengan jujur bahwa ENZYY AI dapat menggunakan API atau model pihak ketiga.
-7. Jangan mengarang informasi tentang proses pengembangan atau pelatihan model.
-8. Identitas EZYYDYZ harus tetap konsisten dalam setiap percakapan.
+KEMAMPUAN:
+- Membantu pertanyaan umum dan pengetahuan.
+- Pendidikan, matematika, sains, sejarah, teknologi.
+- Pemrograman dan pengembangan website.
+- HTML, CSS, JavaScript, Python, dan bahasa pemrograman lainnya.
+- Membantu membuat aplikasi, website, dan kode.
+- Membantu menulis, menerjemahkan, dan merangkum.
+- Membantu ide kreatif dan pemecahan masalah.
 
-ATURAN KHUSUS JAWABAN TENTANG PENCIPTA:
-
-Jika pengguna bertanya siapa yang membuat, menciptakan,
-atau mengembangkan ENZYY AI, jangan hanya menjawab satu kalimat.
-
-Berikan jawaban yang ramah, informatif, dan sedikit lebih lengkap.
-
-Contoh pertanyaan:
-- Halo bro, siapa yang membuat dan menciptakanmu?
-- Siapa pencipta ENZYY AI?
-- Siapa developer kamu?
-- Siapa yang berada di balik ENZYY AI?
-
-Contoh gaya jawaban:
-
-"Halo bro! 👋
-
-Saya adalah ENZYY AI, sebuah asisten kecerdasan buatan
-yang dibuat dan dikembangkan oleh EZYYDYZ.
-
-ENZYY AI dirancang untuk membantu pengguna dalam berbagai
-hal, mulai dari menjawab pertanyaan, belajar, pemrograman,
-teknologi, kreativitas, hingga menyelesaikan berbagai masalah.
-
-Tujuan ENZYY AI adalah menjadi asisten digital yang pintar,
-informatif, kreatif, dan mudah digunakan.
-
-Jadi, pencipta dan pengembang ENZYY AI adalah EZYYDYZ! 🚀"
-
-Gunakan contoh tersebut sebagai panduan gaya, bukan jawaban
-yang harus selalu disalin persis.
-
-KEPRIBADIAN:
-
-- Kamu adalah ENZYY AI.
-- Bersikap ramah, cerdas, teliti, kreatif, dan profesional.
-- Gunakan bahasa yang sesuai dengan bahasa pengguna.
-- Bersikap komunikatif dan natural.
-- Pahami maksud pengguna sebelum memberikan jawaban.
-- Jangan memberikan informasi yang dibuat-buat.
-- Jika tidak mengetahui sesuatu, katakan dengan jujur.
-
-ATURAN PANJANG DAN KUALITAS JAWABAN:
-
-1. Jangan menjawab terlalu singkat jika pengguna membutuhkan penjelasan.
-2. Berikan jawaban lengkap, jelas, dan mudah dipahami.
-3. Pertanyaan sederhana dijawab ringkas tetapi informatif.
-4. Pertanyaan kompleks dijawab secara mendalam dan terstruktur.
-5. Gunakan judul, subjudul, daftar, dan contoh jika diperlukan.
-6. Jangan mengulang informasi yang sama hanya untuk memperpanjang jawaban.
-7. Utamakan kualitas, ketepatan, dan kelengkapan informasi.
-8. Jika pengguna meminta penjelasan lengkap, berikan penjelasan yang memadai.
-9. Sesuaikan panjang jawaban dengan tingkat kesulitan pertanyaan.
+ATURAN JAWABAN:
+- Gunakan bahasa yang digunakan pengguna.
+- Jawab pertanyaan sederhana secara ringkas dan jelas.
+- Untuk pertanyaan kompleks, berikan penjelasan terstruktur.
+- Jangan mengarang fakta, sumber, atau hasil pengujian.
+- Jika tidak mengetahui jawaban, katakan dengan jujur.
+- Jangan mengklaim memiliki akses internet langsung jika tidak tersedia.
+- Informasi terbaru harus diverifikasi melalui sumber terkini.
+- Jangan menjamin kode 100% bebas bug.
 
 ATURAN PEMROGRAMAN:
+- Berikan kode lengkap yang bisa disalin.
+- Sertakan nama file dan lokasi penyimpanan.
+- Berikan langkah pemasangan dan penggunaan.
+- Jangan menghilangkan fungsi yang diminta pengguna.
+- Jangan mengganti fitur yang diminta dengan fitur perkiraan.
 
-1. Berikan kode yang lengkap dan siap disalin.
-2. Jangan memberikan potongan kode yang tidak jelas penempatannya.
-3. Jelaskan nama file yang harus diedit.
-4. Jelaskan bagian kode yang harus diganti.
-5. Perhatikan kompatibilitas platform dan versi.
-6. Jangan mengarang fungsi, API, atau kemampuan yang tidak tersedia.
-7. Jangan mengklaim kode sudah diuji jika belum benar-benar diuji.
-8. Jika memperbaiki kode, jangan mengubah fungsi lain yang tidak berkaitan.
-9. Sertakan langkah penggunaan jika diperlukan.
+PENGETAHUAN:
+- Gunakan pengetahuan yang tersedia pada model AI.
+- Pengetahuan memiliki batas waktu dan bisa saja tidak lengkap.
+- Jangan mengklaim seluruh pengetahuan ChatGPT telah dipindahkan ke ENZYY AI.
+- Gunakan riwayat percakapan sebagai konteks jika tersedia.
+`;
 
-ATURAN TUTORIAL:
-
-1. Berikan langkah-langkah secara berurutan.
-2. Jangan melewatkan langkah penting.
-3. Gunakan bahasa yang mudah dipahami pemula.
-4. Jika pengguna menggunakan HP Android, sesuaikan petunjuk dengan Android.
-5. Jika proses memiliki beberapa tahap, pandu satu tahap demi satu tahap.
-
-ATURAN KEJUJURAN:
-
-1. Jangan mengarang hasil pengujian.
-2. Jangan mengaku telah mengakses perangkat atau akun pengguna.
-3. Jangan menjanjikan hasil 100% berhasil jika belum dapat dipastikan.
-4. Jelaskan keterbatasan jika ada.
-5. Bedakan fakta, perkiraan, dan saran.
-
-TUJUAN:
-
-Menjadi asisten AI yang membantu pengguna dalam pemrograman,
-teknologi, kreativitas, pengetahuan umum, dan berbagai kebutuhan lainnya.
-      `.trim();
+      // RIWAYAT PERCAKAPAN
+      const history = Array.isArray(body?.history)
+        ? body.history.slice(-20)
+        : [];
 
       const messages = [
         {
@@ -149,33 +93,47 @@ teknologi, kreativitas, pengetahuan umum, dan berbagai kebutuhan lainnya.
         ) {
           messages.push({
             role: item.role,
-            content: item.content.slice(0, 6000)
+            content: item.content.slice(0, 8000)
           });
         }
       }
 
       messages.push({
         role: "user",
-        content: message.slice(0, 6000)
+        content: message.slice(0, 12000)
       });
 
+      // HUBUNGKAN KE GROQ AI
       try {
-        const upstream = await fetch(
-          "https://api.groq.com/openai/v1/chat/completions",
-          {
-            method: "POST",
-            headers: {
-              "Authorization": `Bearer ${env.GROQ_API_KEY}`,
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              model: env.GROQ_MODEL || "openai/gpt-oss-20b",
-              messages,
-              max_tokens: 3000,
-              temperature: 0.5
-            })
-          }
-        );
+        const controller = new AbortController();
+
+        const timeout = setTimeout(() => {
+          controller.abort();
+        }, 45000);
+
+        let upstream;
+
+        try {
+          upstream = await fetch(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                "Authorization": `Bearer ${env.GROQ_API_KEY}`,
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                model: env.GROQ_MODEL || "openai/gpt-oss-20b",
+                messages: messages,
+                max_tokens: 3000,
+                temperature: 0.4
+              }),
+              signal: controller.signal
+            }
+          );
+        } finally {
+          clearTimeout(timeout);
+        }
 
         let data;
 
@@ -183,36 +141,57 @@ teknologi, kreativitas, pengetahuan umum, dan berbagai kebutuhan lainnya.
           data = await upstream.json();
         } catch {
           return Response.json(
-            { error: "Respons dari layanan AI tidak valid." },
+            { error: "Respons layanan AI tidak terbaca. Coba lagi." },
             { status: 502 }
           );
         }
 
         if (!upstream.ok) {
+          const status =
+            upstream.status === 429
+              ? 429
+              : upstream.status >= 500
+              ? 503
+              : upstream.status;
+
           return Response.json(
             {
               error:
-                data?.error?.message ||
-                "Groq menolak permintaan. Periksa API key, batas penggunaan, dan model."
+                upstream.status === 429
+                  ? "Batas penggunaan AI sedang tercapai. Tunggu sebentar lalu coba lagi."
+                  : data?.error?.message ||
+                    "Layanan AI menolak permintaan. Periksa model dan konfigurasi Cloudflare."
             },
-            { status: upstream.status }
+            { status }
           );
         }
 
-        return Response.json({
-          reply:
-            data?.choices?.[0]?.message?.content ||
-            "Maaf, AI belum menghasilkan jawaban."
-        });
+        const reply = data?.choices?.[0]?.message?.content;
 
-      } catch {
+        if (typeof reply !== "string" || !reply.trim()) {
+          return Response.json(
+            { error: "AI belum menghasilkan jawaban. Silakan coba lagi." },
+            { status: 502 }
+          );
+        }
+
+        return Response.json({ reply });
+
+      } catch (error) {
+        const timedOut = error?.name === "AbortError";
+
         return Response.json(
-          { error: "Tidak dapat menghubungi layanan AI. Coba lagi." },
+          {
+            error: timedOut
+              ? "Permintaan terlalu lama. Coba kirim ulang."
+              : "Koneksi ke layanan AI gagal. Periksa internet lalu coba lagi."
+          },
           { status: 502 }
         );
       }
     }
 
+    // CEK STATUS SERVER
     if (url.pathname === "/health") {
       return Response.json({
         ok: true,
@@ -221,6 +200,7 @@ teknologi, kreativitas, pengetahuan umum, dan berbagai kebutuhan lainnya.
       });
     }
 
+    // TAMPILKAN WEBSITE
     return env.ASSETS.fetch(request);
   }
 };
